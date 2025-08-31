@@ -1,0 +1,52 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.example.mynativeapp'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.mynativeapp"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        profile {
+            initWith debug
+        }
+
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    debugImplementation 'com.example.my_flutter_new:flutter_debug:1.0'
+    profileImplementation 'com.example.my_flutter_new:flutter_profile:1.0'
+    releaseImplementation 'com.example.my_flutter_new:flutter_release:1.0'
+
+
+    //debugImplementation("com.example.my_flutter:flutter_debug:1.0")
+    //profileImplementation("com.example.my_flutter:flutter_profile:1.0")
+    //releaseImplementation("com.example.my_flutter:flutter_release:1.0")
+    // or flutter_release if you build release variant
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.constraintlayout
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}
